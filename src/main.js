@@ -1,8 +1,8 @@
-import Vue from 'vue'
-import App from './App.vue'
-
-Vue.config.productionTip = false
+import Vue from 'vue';
+import App from './App.vue';
+import store from './store'; // Importando a store Vuex [cite: 95]
 
 new Vue({
   render: h => h(App),
-}).$mount('#app')
+  store, // Integrando a store ao Vue [cite: 98]
+}).$mount('#app');

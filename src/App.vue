@@ -1,28 +1,27 @@
 <template>
   <div id="app">
-    <img alt="Vue logo" src="./assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
+    <h1>Loja Virtual da Empresa Q</h1>
+    
+    <p>Total de itens no carrinho: {{ cartItemCount }}</p>
+    
+    <button @click="adicionarProduto">Adicionar Produto ao Carrinho</button>
   </div>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
-
 export default {
-  name: 'App',
-  components: {
-    HelloWorld
+  computed: {
+    // Acessa o getter da store
+    cartItemCount() {
+      return this.$store.getters.cartItemCount;
+    }
+  },
+  methods: {
+    adicionarProduto() {
+      // Dispara a action 'addToCart' com um produto fictício
+      const produto = { id: 1, nome: 'Produto Exemplo' };
+      this.$store.dispatch('addToCart', produto);
+    }
   }
-}
+};
 </script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
-</style>
